@@ -1,6 +1,6 @@
 # Classifying Near-Earth Objects with Machine Learning
 
-About 40,000 near-earth objects are known today, and almost all of them are harmless. NASA still flags some as potentially hazardous. We wanted to see how well a model could reproduce that label from four measured properties: estimated diameter, velocity relative to Earth, miss distance and absolute magnitude. The data is NASA's close-approach record, 90,836 rows pulled from Kaggle.
+More than 40,000 near-earth objects are known today, and almost all of them are harmless. NASA still flags some as potentially hazardous. We wanted to see how well a model could reproduce that label from four measured properties: estimated diameter, velocity relative to Earth, miss distance and absolute magnitude. The data is NASA's close-approach record, 90,836 rows pulled from Kaggle.
 
 The hard part is the imbalance. Only 9.7% of the rows are hazardous, so a model that answers "safe" every time gets 90% accuracy and is useless. We compared logistic regression (with `class_weight="balanced"`) against gradient boosting. Gradient boosting won on accuracy, 0.916 on the validation set, and missed about three out of four hazardous objects. Logistic regression was much less precise but caught 93% of them on the held-out test set, 1,651 of 1,768. We went with logistic regression. A false alarm means someone takes a second look. A missed hazard is the mistake that matters.
 
@@ -39,8 +39,8 @@ The classes are heavily imbalanced: **90.3%** non-hazardous vs **9.7%** hazardou
 
 4. **Models**
    - Logistic regression on standardised features, `class_weight="balanced"`
-   - Gradient boosting with `n_estimators=200`, `learning_rate=0.2` and `max_depth=5` (chosen by tuning on the validation set)
-5. **Model selection** on the validation set. The test set was used only once, for the final model.
+   - Gradient boosting with `n_estimators=200`, `learning_rate=0.2` and `max_depth=5`, chosen by tuning on the validation set (the tuning runs aren't kept in the notebook)
+5. **Model selection** on the validation set. Logistic regression was chosen from the validation results. The notebook also scores gradient boosting on the test set for comparison (accuracy 0.920, recall 0.291).
 
 ## Results
 
@@ -92,7 +92,7 @@ ML_Project/
 
 ## How to run
 
-Requires Python 3.14 (the version used for this project).
+Tested with Python 3.14, the version used for this project.
 
 ```bash
 git clone https://github.com/Funckin/ML_Project.git
